@@ -3,38 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chronicle Board — Live Event Scoreboard</title>
+  <title>Arcade Championship — Retro 16-Bit Scoreboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             royal: {
-              950: '#071912',
-              900: '#0b251b',
-              800: '#103527',
-              700: '#164734',
+              950: '#0c0721',
+              900: '#170e3b',
+              800: '#241759',
+              700: '#322078',
             },
             gold: {
-              100: '#fdf6dc',
-              200: '#fae8b2',
-              300: '#f5d276',
-              400: '#e8b84b',
-              500: '#d49d2a',
+              100: '#fefce8',
+              200: '#fef08a',
+              300: '#facc15',
+              400: '#eab308',
+              500: '#ca8a04',
             },
             crimson: {
-              700: '#991b1b',
-              800: '#7f1d1d',
-              900: '#5c1414',
+              700: '#e11d48',
+              800: '#be123c',
+              900: '#881337',
             },
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            arcade: ['Cinzel', 'Inter', 'serif'],
+            arcade: ['Chakra Petch', 'Inter', 'sans-serif'],
           },
         },
       },
@@ -45,18 +45,15 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background-color: #071912 !important;
-      background-image:
-        radial-gradient(circle at 20% 0%, rgba(22, 71, 52, 0.55) 0%, transparent 50%),
-        radial-gradient(circle at 80% 10%, rgba(232, 184, 75, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 50% 100%, rgba(16, 53, 39, 0.7) 0%, #071912 70%) !important;
+      background-color: #0c0721 !important;
+      background-image: radial-gradient(circle at 18% 0%, rgba(250, 204, 21, 0.2) 0%, transparent 48%), radial-gradient(circle at 82% 10%, rgba(244, 63, 94, 0.22) 0%, transparent 45%), radial-gradient(circle at 50% 100%, rgba(36, 23, 89, 0.85) 0%, #0c0721 70%) !important;
       background-attachment: fixed;
-      color: #fdf6dc;
+      color: #fefce8;
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
     }
 
-    /* Scrolling Herald Ticker */
+    /* Scrolling Ticker */
     .ticker-wrap {
       overflow: hidden;
       white-space: nowrap;
@@ -73,7 +70,7 @@
     }
 
     /* Live Map Animations */
-    @keyframes flame-flicker {
+    @keyframes core-pulse {
       0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); opacity: 0.96; }
       25% { transform: scaleY(1.12) scaleX(0.92) translateY(-2px); opacity: 1; }
       50% { transform: scaleY(0.9) scaleX(1.06) translateY(1px); opacity: 0.88; }
@@ -82,17 +79,17 @@
     .flame-anim {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: flame-flicker 1.1s ease-in-out infinite;
+      animation: core-pulse 1.1s ease-in-out infinite;
     }
 
     @keyframes star-pulse {
-      0%, 100% { opacity: 0.6; transform: scale(1); }
+      0%, 100% { opacity: 0.65; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.18); }
     }
     .star-glow {
       transform-box: fill-box;
       transform-origin: center;
-      animation: star-pulse 2.8s ease-in-out infinite;
+      animation: star-pulse 2.6s ease-in-out infinite;
     }
 
     @keyframes banner-bob {
@@ -103,14 +100,14 @@
       animation: banner-bob 3.6s ease-in-out infinite;
     }
 
-    @keyframes snow-fall {
+    @keyframes ambient-fall {
       0% { transform: translateY(-20px) translateX(0px); opacity: 0; }
       15% { opacity: 0.85; }
       85% { opacity: 0.85; }
-      100% { transform: translateY(510px) translateX(22px); opacity: 0; }
+      100% { transform: translateY(510px) translateX(18px); opacity: 0; }
     }
     .snow-dot {
-      animation: snow-fall linear infinite;
+      animation: ambient-fall linear infinite;
     }
 
     /* Smooth Live Flag Repositioning */
@@ -131,7 +128,7 @@
       transform: translateY(0) scale(1);
     }
     .reveal-card.champion-glow.revealed {
-      box-shadow: 0 0 42px rgba(245, 210, 118, 0.5), 0 0 18px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 42px rgba(250, 204, 21, 0.55), 0 0 18px rgba(255, 255, 255, 0.25);
     }
   </style>
 </head>
@@ -147,20 +144,20 @@
           </svg>
         </div>
         <div>
-          <div id="nav-brand-title" class="font-arcade font-bold text-lg sm:text-xl tracking-wide text-gold-300 leading-tight">Chronicle Board</div>
-          <div class="text-[11px] uppercase tracking-widest text-emerald-300/80 font-semibold">Live Tournament Suite</div>
+          <div id="nav-brand-title" class="font-arcade font-bold text-lg sm:text-xl tracking-wide text-gold-300 leading-tight">Arcade Live</div>
+          <div class="text-[11px] uppercase tracking-widest text-fuchsia-200/80 font-semibold">Live Tournament Suite</div>
         </div>
       </div>
 
       <nav class="flex items-center gap-2">
         <button data-nav="board" class="nav-btn px-3 sm:px-4 py-2 rounded-xl border-2 border-gold-400/60 font-arcade text-xs sm:text-sm font-bold tracking-wide transition cursor-pointer">
-          1. Board
+1. Board
         </button>
         <button data-nav="manage" class="nav-btn px-3 sm:px-4 py-2 rounded-xl border-2 border-gold-400/60 font-arcade text-xs sm:text-sm font-bold tracking-wide transition cursor-pointer">
-          2. Manage
+2. Manage
         </button>
         <button data-nav="winners" class="nav-btn px-3 sm:px-4 py-2 rounded-xl border-2 border-gold-400/60 font-arcade text-xs sm:text-sm font-bold tracking-wide transition cursor-pointer">
-          3. Winners
+3. Winners
         </button>
       </nav>
     </div>
@@ -175,26 +172,26 @@
       <div class="bg-royal-900/90 border-2 border-gold-400/60 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h1 id="board-event-title" class="font-arcade font-extrabold text-2xl sm:text-3xl text-gold-300 tracking-wide">
-            ROYAL CHRISTMAS CAMP
+            ARCADE CHAMPIONSHIP
           </h1>
-          <p class="text-xs sm:text-sm text-emerald-200/80 mt-0.5">Live Strategy Map &amp; Real-Time Standings</p>
+          <p class="text-xs sm:text-sm text-fuchsia-200/80 mt-0.5">Live Strategy Map &amp; Real-Time Standings</p>
         </div>
         <span id="board-status-badge" class="px-4 py-1.5 rounded-full bg-crimson-800 border-2 border-gold-300 text-gold-100 font-arcade font-bold text-xs sm:text-sm tracking-wider uppercase shadow">
-          DAY 2 • LIVE
+          STAGE 2 • LIVE
         </span>
       </div>
 
       <!-- Main Grid: Map + Standings -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- 3D Isometric Camp Map -->
+        <!-- 3D Isometric Arena Map -->
         <div class="lg:col-span-8 bg-royal-900/90 border-2 border-gold-400/60 rounded-2xl overflow-hidden shadow-xl flex flex-col">
           <div class="px-4 py-2.5 border-b border-gold-400/30 flex items-center justify-between bg-royal-950/60">
-            <span class="font-arcade text-xs sm:text-sm font-bold text-gold-300 tracking-wider uppercase">Camp Strategy Map</span>
-            <span class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 uppercase tracking-wider">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Bases Active
+            <span class="font-arcade text-xs sm:text-sm font-bold text-gold-300 tracking-wider uppercase">16-Bit Battle Stage</span>
+            <span class="flex items-center gap-1.5 text-[11px] font-bold text-yellow-300 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> Bases Active
             </span>
           </div>
-          <div class="relative flex-1 bg-gradient-to-b from-[#04110c] via-[#071f16] to-[#0b2a1e] flex items-center justify-center p-2 sm:p-3">
+          <div class="relative flex-1 bg-gradient-to-b from-[#09051a] via-[#130a33] to-[#1e104d] flex items-center justify-center p-2 sm:p-3">
             <svg id="iso-map-svg" viewBox="0 0 820 500" class="w-full h-auto max-h-[500px] select-none"></svg>
           </div>
         </div>
@@ -209,14 +206,14 @@
         </div>
       </div>
 
-      <!-- Bottom Herald Ticker -->
+      <!-- Bottom Ticker -->
       <div class="bg-royal-900/95 border-2 border-gold-400/70 rounded-xl flex items-center overflow-hidden shadow-lg">
         <div class="bg-gold-400 text-royal-950 font-arcade font-extrabold text-xs sm:text-sm px-4 py-2.5 tracking-widest uppercase shrink-0 border-r-2 border-gold-200">
-          HERALD
+          NEWS
         </div>
         <div class="ticker-wrap flex-1 py-2">
           <div id="board-ticker-text" class="ticker-track font-arcade font-bold text-sm sm:text-base text-gold-100 tracking-wide">
-            Welcome to Royal Christmas Camp! May the brightest banner lead the realm!
+            Insert coin to begin! Welcome to Arcade Championship — chase the high score!
           </div>
         </div>
       </div>
@@ -227,7 +224,7 @@
       <div class="bg-royal-900/90 border-2 border-gold-400/60 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 class="font-arcade font-extrabold text-2xl text-gold-300 tracking-wide">Game Master Console</h2>
-          <p class="text-xs sm:text-sm text-emerald-200/80 mt-0.5">Edit event headings, team banners, colors, and scores — then publish to live.</p>
+          <p class="text-xs sm:text-sm text-fuchsia-200/80 mt-0.5">Edit event headings, team banners, colors, and scores — then publish to live.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-add-team" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 border-2 border-emerald-300 text-white font-bold text-sm transition cursor-pointer">
@@ -266,7 +263,7 @@
           </label>
         </div>
         <label class="block">
-          <span class="text-xs font-bold text-gold-200 uppercase tracking-wider">Bottom Herald Ticker</span>
+          <span class="text-xs font-bold text-gold-200 uppercase tracking-wider">Bottom NEWS Ticker</span>
           <input id="inp-ticker" type="text" class="mt-1 w-full px-3 py-2 rounded-xl bg-royal-950 border border-gold-400/50 text-gold-100 focus:outline-none focus:border-gold-300" />
         </label>
       </div>
@@ -275,7 +272,7 @@
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="font-arcade font-bold text-base text-gold-300 uppercase tracking-wider">Teams &amp; Scores</h3>
-          <span class="text-xs text-emerald-200/80">Herald auto-updates only when scores change.</span>
+          <span class="text-xs text-fuchsia-200/80">NEWS auto-updates only when scores change.</span>
         </div>
         <div id="manage-teams-list" class="space-y-3"></div>
       </div>
@@ -288,9 +285,9 @@
       <div class="relative z-10 bg-royal-900/90 border-2 border-gold-400/60 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 id="winners-heading" class="font-arcade font-extrabold text-2xl sm:text-3xl text-gold-300 tracking-wide">
-            GRAND CHAMPIONS
+            HIGH SCORE WINNERS
           </h2>
-          <p class="text-xs sm:text-sm text-emerald-200/80 mt-0.5">Reveal each banner from last place up to the Champion!</p>
+          <p class="text-xs sm:text-sm text-fuchsia-200/80 mt-0.5">Reveal each banner from last place up to the Champion!</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-reset-reveal" class="px-3.5 py-2 rounded-xl bg-royal-950 hover:bg-royal-800 border-2 border-gold-400/60 text-gold-200 font-bold text-xs sm:text-sm transition cursor-pointer">
@@ -319,17 +316,13 @@
 
   <script>
     // ==================== CONSTANTS & STORAGE ====================
-    const STORAGE_KEY_PUBLISHED = 'chronicle_board_published_v2';
-    const STORAGE_KEY_DRAFT = 'chronicle_board_draft_v2';
+    const STORAGE_KEY_PUBLISHED = 'chronicle_arcade_pub_v1';
+    const STORAGE_KEY_DRAFT = 'chronicle_arcade_draft_v1';
     const syncChannel = typeof BroadcastChannel !== 'undefined'
-      ? new BroadcastChannel('chronicle_board_sync')
+      ? new BroadcastChannel('chronicle_arcade_sync')
       : null;
 
-    const SWATCH_COLORS = [
-      '#e8b84b', '#d97706', '#dc2626', '#991b1b',
-      '#15803d', '#0d9488', '#2563eb', '#1e3a8a',
-      '#7c3aed', '#db2777', '#64748b', '#92400e',
-    ];
+    const SWATCH_COLORS = ['#facc15', '#f43f5e', '#38bdf8', '#a855f7', '#22c55e', '#fb923c', '#ec4899', '#ef4444', '#6366f1', '#14b8a6', '#eab308', '#84cc16'];
 
     const CREST_OPTIONS = [
       { id: 'torch', label: 'Torch' },
@@ -346,67 +339,67 @@
       switch (id) {
         case 'shield':
           return `
-            <path d="M12 2L4 5.2v6.3c0 5.1 3.5 9.7 8 10.7 4.5-1 8-5.6 8-10.7V5.2L12 2z" fill="${color}" stroke="#071912" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M12 3.6L5.5 6.2v5.3c0 4.2 2.8 8 6.5 9 3.7-1 6.5-4.8 6.5-9V6.2L12 3.6z" fill="none" stroke="rgba(253,246,220,0.45)" stroke-width="0.9"/>
+            <path d="M12 2L4 5.2v6.3c0 5.1 3.5 9.7 8 10.7 4.5-1 8-5.6 8-10.7V5.2L12 2z" fill="${color}" stroke="#070b14" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M12 3.6L5.5 6.2v5.3c0 4.2 2.8 8 6.5 9 3.7-1 6.5-4.8 6.5-9V6.2L12 3.6z" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
             <path d="M12 3.6v16.9c3.7-1 6.5-4.8 6.5-9V6.2L12 3.6z" fill="rgba(0,0,0,0.18)"/>
-            <path d="M12 6.2v11.6M7.8 11h8.4" stroke="#fdf6dc" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="12" cy="11" r="1.5" fill="#facc15" stroke="#071912" stroke-width="0.6"/>
+            <path d="M12 6.2v11.6M7.8 11h8.4" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="11" r="1.5" fill="#facc15" stroke="#070b14" stroke-width="0.6"/>
           `;
         case 'sword':
           return `
-            <path d="M19.5 2.5l-3 .6-7.8 7.8 2.4 2.4 7.8-7.8.6-3z" fill="#e5e7eb" stroke="#071912" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M19.5 2.5l-3 .6-7.8 7.8 2.4 2.4 7.8-7.8.6-3z" fill="#e5e7eb" stroke="#070b14" stroke-width="1.1" stroke-linejoin="round"/>
             <path d="M19.5 2.5l-9.6 9.6 1.2 1.2 7.8-7.8.6-3z" fill="#9ca3af" opacity="0.7"/>
-            <path d="M7.2 9.4l7.4 7.4-1.4 1.4-7.4-7.4z" fill="${color}" stroke="#071912" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M7.2 9.4l7.4 7.4-1.4 1.4-7.4-7.4z" fill="${color}" stroke="#070b14" stroke-width="1.1" stroke-linejoin="round"/>
             <path d="M5.2 18.8l3.6-3.6" stroke="#451a03" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="4.5" cy="19.5" r="2" fill="#facc15" stroke="#071912" stroke-width="1"/>
+            <circle cx="4.5" cy="19.5" r="2" fill="#facc15" stroke="#070b14" stroke-width="1"/>
           `;
         case 'crown':
           return `
-            <path d="M2.8 16.8L4.6 6.8l4.7 4.4L12 4.2l2.7 7 4.7-4.4 1.8 10H2.8z" fill="${color}" stroke="#071912" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M2.8 16.8L4.6 6.8l4.7 4.4L12 4.2l2.7 7 4.7-4.4 1.8 10H2.8z" fill="${color}" stroke="#070b14" stroke-width="1.2" stroke-linejoin="round"/>
             <path d="M12 4.2l2.7 7 4.7-4.4 1.8 10H12V4.2z" fill="rgba(0,0,0,0.16)"/>
-            <rect x="3.5" y="16.8" width="17" height="3.2" rx="1.2" fill="#facc15" stroke="#071912" stroke-width="1.1"/>
-            <circle cx="4.6" cy="6.2" r="1.4" fill="#fdf6dc" stroke="#071912" stroke-width="0.7"/>
-            <circle cx="12" cy="3.6" r="1.6" fill="#fdf6dc" stroke="#071912" stroke-width="0.7"/>
-            <circle cx="19.4" cy="6.2" r="1.4" fill="#fdf6dc" stroke="#071912" stroke-width="0.7"/>
+            <rect x="3.5" y="16.8" width="17" height="3.2" rx="1.2" fill="#facc15" stroke="#070b14" stroke-width="1.1"/>
+            <circle cx="4.6" cy="6.2" r="1.4" fill="#f8fafc" stroke="#070b14" stroke-width="0.7"/>
+            <circle cx="12" cy="3.6" r="1.6" fill="#f8fafc" stroke="#070b14" stroke-width="0.7"/>
+            <circle cx="19.4" cy="6.2" r="1.4" fill="#f8fafc" stroke="#070b14" stroke-width="0.7"/>
             <circle cx="8" cy="18.4" r="0.9" fill="#dc2626"/>
             <circle cx="12" cy="18.4" r="1" fill="#2563eb"/>
             <circle cx="16" cy="18.4" r="0.9" fill="#16a34a"/>
           `;
         case 'star':
           return `
-            <path d="M12 1.8l2.9 6.3 6.9.9-5.1 4.8 1.3 6.9-6-3.3-6 3.3 1.3-6.9L2.2 9l6.9-.9L12 1.8z" fill="${color}" stroke="#071912" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M12 1.8l2.9 6.3 6.9.9-5.1 4.8 1.3 6.9-6-3.3-6 3.3 1.3-6.9L2.2 9l6.9-.9L12 1.8z" fill="${color}" stroke="#070b14" stroke-width="1.2" stroke-linejoin="round"/>
             <path d="M12 1.8l2.9 6.3 6.9.9-5.1 4.8 1.3 6.9-6-3.3V1.8z" fill="rgba(0,0,0,0.16)"/>
-            <path d="M12 5.4l1.5 3.2 3.5.5-2.6 2.5.7 3.5-3.1-1.7-3.1 1.7.7-3.5L7 9.1l3.5-.5L12 5.4z" fill="#fdf6dc" opacity="0.85"/>
+            <path d="M12 5.4l1.5 3.2 3.5.5-2.6 2.5.7 3.5-3.1-1.7-3.1 1.7.7-3.5L7 9.1l3.5-.5L12 5.4z" fill="#f8fafc" opacity="0.85"/>
           `;
         case 'lantern':
           return `
-            <path d="M9.2 6.8V4.6a2.8 2.8 0 015.6 0v2.2" stroke="#071912" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <rect x="6.5" y="6.8" width="11" height="2" rx="1" fill="#374151" stroke="#071912" stroke-width="1"/>
-            <rect x="7.5" y="8.8" width="9" height="9" rx="1.5" fill="${color}" stroke="#071912" stroke-width="1.2"/>
+            <path d="M9.2 6.8V4.6a2.8 2.8 0 015.6 0v2.2" stroke="#070b14" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <rect x="6.5" y="6.8" width="11" height="2" rx="1" fill="#374151" stroke="#070b14" stroke-width="1"/>
+            <rect x="7.5" y="8.8" width="9" height="9" rx="1.5" fill="${color}" stroke="#070b14" stroke-width="1.2"/>
             <ellipse cx="12" cy="13.3" rx="3.2" ry="3.6" fill="#fef08a" opacity="0.9"/>
             <path d="M12 10.6c1 1.3 1.4 2.2 1.4 3a1.4 1.4 0 11-2.8 0c0-.8.4-1.7 1.4-3z" fill="#f97316"/>
-            <line x1="10.2" y1="8.8" x2="10.2" y2="17.8" stroke="#071912" stroke-width="0.9" opacity="0.6"/>
-            <line x1="13.8" y1="8.8" x2="13.8" y2="17.8" stroke="#071912" stroke-width="0.9" opacity="0.6"/>
-            <rect x="6" y="17.8" width="12" height="2.4" rx="1" fill="#374151" stroke="#071912" stroke-width="1.1"/>
+            <line x1="10.2" y1="8.8" x2="10.2" y2="17.8" stroke="#070b14" stroke-width="0.9" opacity="0.6"/>
+            <line x1="13.8" y1="8.8" x2="13.8" y2="17.8" stroke="#070b14" stroke-width="0.9" opacity="0.6"/>
+            <rect x="6" y="17.8" width="12" height="2.4" rx="1" fill="#374151" stroke="#070b14" stroke-width="1.1"/>
           `;
         case 'flame':
           return `
-            <path d="M12 2c2.8 4.2 6.8 6.8 6.8 11.4a6.8 6.8 0 11-13.6 0c0-3 1.7-5.4 3.4-7-.2 2.1.8 3.2 2.1 3.2-1.2-2.6-.4-5.2 1.3-7.6z" fill="${color}" stroke="#071912" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M12 2c2.8 4.2 6.8 6.8 6.8 11.4a6.8 6.8 0 11-13.6 0c0-3 1.7-5.4 3.4-7-.2 2.1.8 3.2 2.1 3.2-1.2-2.6-.4-5.2 1.3-7.6z" fill="${color}" stroke="#070b14" stroke-width="1.2" stroke-linejoin="round"/>
             <path d="M12 8.2c1.8 2.4 3.4 4.1 3.4 6.2a3.4 3.4 0 11-6.8 0c0-1.6.9-2.9 1.8-3.8-.1 1.1.4 1.6 1 1.6-.6-1.3-.2-2.6.6-4z" fill="#facc15"/>
             <ellipse cx="12" cy="15.2" rx="1.6" ry="2.1" fill="#fef9c3"/>
           `;
         case 'eagle':
           return `
-            <path d="M3 16.5c2.2-5.4 6.8-9 16-11.2-1.2 3.8-3.5 6.4-6.8 7.5 3.3.5 6-.5 8.8-2.6-1.8 5.4-6.2 9.2-13.5 9.2-2.2 0-3.6-1.1-4.5-2.9z" fill="${color}" stroke="#071912" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M5.5 16.5c3-2.5 7-4.5 12-6.2M7 18.2c3.2-1.6 6.8-2.8 10.5-3.8" stroke="#fdf6dc" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+            <path d="M3 16.5c2.2-5.4 6.8-9 16-11.2-1.2 3.8-3.5 6.4-6.8 7.5 3.3.5 6-.5 8.8-2.6-1.8 5.4-6.2 9.2-13.5 9.2-2.2 0-3.6-1.1-4.5-2.9z" fill="${color}" stroke="#070b14" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M5.5 16.5c3-2.5 7-4.5 12-6.2M7 18.2c3.2-1.6 6.8-2.8 10.5-3.8" stroke="#f8fafc" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
           `;
         case 'torch':
         default:
           return `
-            <path d="M12 1.8c2.2 2.8 4 4.7 4 7.1a4 4 0 11-8 0c0-2.4 1.8-4.3 4-7.1z" fill="${color}" stroke="#071912" stroke-width="1.2"/>
+            <path d="M12 1.8c2.2 2.8 4 4.7 4 7.1a4 4 0 11-8 0c0-2.4 1.8-4.3 4-7.1z" fill="${color}" stroke="#070b14" stroke-width="1.2"/>
             <path d="M12 5c1.1 1.5 1.9 2.6 1.9 3.9a1.9 1.9 0 11-3.8 0c0-1.3.8-2.4 1.9-3.9z" fill="#fef08a"/>
-            <rect x="7.8" y="12" width="8.4" height="2.4" rx="1" fill="#e8b84b" stroke="#071912" stroke-width="1"/>
-            <path d="M9.2 14.4h5.6L13.5 21.5h-3l-1.3-7.1z" fill="#7c4a1d" stroke="#071912" stroke-width="1.1" stroke-linejoin="round"/>
+            <rect x="7.8" y="12" width="8.4" height="2.4" rx="1" fill="#e8b84b" stroke="#070b14" stroke-width="1"/>
+            <path d="M9.2 14.4h5.6L13.5 21.5h-3l-1.3-7.1z" fill="#7c4a1d" stroke="#070b14" stroke-width="1.1" stroke-linejoin="round"/>
           `;
       }
     }
@@ -417,18 +410,18 @@
 
     function getDefaultState() {
       return {
-        brandTitle: 'Chronicle Board',
-        eventTitle: 'ROYAL CHRISTMAS CAMP',
-        statusBadge: 'DAY 2 • LIVE',
-        winnersTitle: 'GRAND CHAMPIONS',
-        ticker: 'Welcome to Royal Christmas Camp! May the brightest banner lead the realm!',
+        brandTitle: 'Arcade Live',
+        eventTitle: 'ARCADE CHAMPIONSHIP',
+        statusBadge: 'STAGE 2 • LIVE',
+        winnersTitle: 'HIGH SCORE WINNERS',
+        ticker: 'Insert coin to begin! Welcome to Arcade Championship — chase the high score!',
         teams: [
-          { id: 't1', name: 'Light Bearers', crest: 'torch', color: '#e8b84b', attr: 'Hope & Guidance', score: 370 },
-          { id: 't2', name: 'Shield of Faith', crest: 'shield', color: '#15803d', attr: 'Steadfast Guard', score: 350 },
-          { id: 't3', name: 'Fearless Warriors', crest: 'sword', color: '#dc2626', attr: 'Courage & Honor', score: 260 },
-          { id: 't4', name: 'Strong Heart', crest: 'crown', color: '#d97706', attr: 'Kindred Spirit', score: 210 },
-          { id: 't5', name: 'Kingdom Seekers', crest: 'star', color: '#7c3aed', attr: 'Wise Pursuit', score: 170 },
-          { id: 't6', name: 'Watchmen', crest: 'lantern', color: '#2563eb', attr: 'Ever Vigilant', score: 120 },
+          { id: 't1', name: 'Pixel Knights', crest: 'sword', color: '#facc15', attr: 'Combo Masters', score: 370 },
+          { id: 't2', name: 'Turbo Dash', crest: 'flame', color: '#f43f5e', attr: 'Speed Runners', score: 350 },
+          { id: 't3', name: 'Star Warpers', crest: 'star', color: '#38bdf8', attr: 'Boss Rush', score: 260 },
+          { id: 't4', name: 'Coin Collectors', crest: 'crown', color: '#a855f7', attr: 'Bonus Stage', score: 210 },
+          { id: 't5', name: 'PowerUp Crew', crest: 'torch', color: '#22c55e', attr: 'Extra Lives', score: 170 },
+          { id: 't6', name: 'CRT Legends', crest: 'shield', color: '#fb923c', attr: 'Old School', score: 120 },
         ],
       };
     }
@@ -504,21 +497,20 @@
 
     // ==================== PAGE 1: LIVE BOARD & 3D MAP ====================
     function renderBoard() {
-      document.getElementById('nav-brand-title').textContent = publishedState.brandTitle || 'Chronicle Board';
-      document.getElementById('board-event-title').textContent = publishedState.eventTitle || 'ROYAL CHRISTMAS CAMP';
+      document.getElementById('nav-brand-title').textContent = publishedState.brandTitle || 'Arcade Live';
+      document.getElementById('board-event-title').textContent = publishedState.eventTitle || 'ARCADE CHAMPIONSHIP';
       document.getElementById('board-status-badge').textContent = publishedState.statusBadge || 'LIVE';
       document.getElementById('board-ticker-text').textContent = publishedState.ticker || 'Welcome to the tournament!';
 
       const sorted = getSortedTeams(publishedState.teams);
 
-      // Standings / Ranking list with full team color fills & larger scores
       const list = document.getElementById('board-standings-list');
       list.innerHTML = sorted.map((team, idx) => {
         const rank = idx + 1;
         const isFirst = rank === 1;
         return `
           <div class="relative overflow-hidden flex items-center gap-3 p-3 rounded-xl border-2 transition shadow-md"
-               style="background: linear-gradient(270deg, ${team.color} 0%, ${team.color}cc 38%, rgba(7,25,18,0.92) 78%, rgba(7,25,18,0.97) 100%); border-color: ${isFirst ? '#facc15' : team.color};">
+               style="background: linear-gradient(270deg, ${team.color} 0%, ${team.color}cc 38%, rgba(7,11,20,0.92) 78%, rgba(7,11,20,0.97) 100%); border-color: ${isFirst ? '#facc15' : team.color};">
             <div class="w-12 h-11 rounded-lg flex items-center justify-center font-arcade font-extrabold text-sm shrink-0 border-2 ${isFirst ? 'bg-gold-400 text-royal-950 border-gold-100' : 'bg-royal-950/85 text-white border-white/50'}">
               ${getOrdinal(rank)}
             </div>
@@ -540,279 +532,97 @@
       renderIsometricMap(sorted);
     }
 
-    // Map base slots: 4 corners + 2 flanks (centered left/right between top & bottom corners)
     const BASE_SLOTS = [
-      { x: 410, y: 162 }, // 1st - Top Corner
-      { x: 158, y: 274 }, // 2nd - Left Corner
-      { x: 662, y: 274 }, // 3rd - Right Corner
-      { x: 282, y: 342 }, // 4th - Mid-Left Flank
-      { x: 538, y: 342 }, // 5th - Mid-Right Flank
-      { x: 410, y: 404 }, // 6th - Bottom Corner
+      { x: 410, y: 162 },
+      { x: 158, y: 274 },
+      { x: 662, y: 274 },
+      { x: 282, y: 342 },
+      { x: 538, y: 342 },
+      { x: 410, y: 404 },
     ];
 
-    function buildTreeSvg(x, y, scale = 1) {
-      return `
-        <g transform="translate(${x}, ${y}) scale(${scale})">
-          <ellipse cx="0" cy="4" rx="20" ry="7" fill="rgba(0,0,0,0.32)"/>
-          <rect x="-4" y="-8" width="8" height="12" rx="1.5" fill="#5c381c" stroke="#071912" stroke-width="1.2"/>
-          <polygon points="0,-38 -20,-8 20,-8" fill="#14532d" stroke="#071912" stroke-width="1.4" stroke-linejoin="round"/>
-          <polygon points="0,-38 0,-8 20,-8" fill="#0f3f22"/>
-          <polygon points="0,-52 -16,-24 16,-24" fill="#166534" stroke="#071912" stroke-width="1.4" stroke-linejoin="round"/>
-          <polygon points="0,-52 0,-24 16,-24" fill="#14532d"/>
-          <polygon points="0,-64 -11,-40 11,-40" fill="#15803d" stroke="#071912" stroke-width="1.4" stroke-linejoin="round"/>
-          <circle cx="-6" cy="-16" r="2.2" fill="#ef4444"/>
-          <circle cx="7" cy="-14" r="2.2" fill="#facc15"/>
-          <circle cx="-4" cy="-32" r="2" fill="#facc15"/>
-          <circle cx="5" cy="-30" r="2" fill="#fdf6dc"/>
-          <polygon points="0,-71 2,-65 8,-65 3,-61 5,-56 0,-59 -5,-56 -3,-61 -8,-65 -2,-65" fill="#facc15" stroke="#071912" stroke-width="0.9"/>
-        </g>
-      `;
+    function buildPillarSvg(x, y, scale = 1) {
+      return `<g transform="translate(${x}, ${y}) scale(${scale})">
+          <ellipse cx="0" cy="4" rx="18" ry="6" fill="rgba(0,0,0,0.4)"/>
+          <rect x="-11" y="-44" width="22" height="46" rx="3" fill="#312e81" stroke="#facc15" stroke-width="1.6"/>
+          <rect x="-8" y="-38" width="16" height="12" rx="1.5" fill="#38bdf8" stroke="#0c0721" stroke-width="1"/>
+          <rect x="-8" y="-21" width="16" height="5" fill="#f43f5e"/>
+          <circle cx="-4" cy="-12" r="2.2" fill="#facc15"/>
+          <circle cx="4" cy="-12" r="2.2" fill="#22c55e"/>
+        </g>`;
     }
 
     function renderIsometricMap(sortedTeams) {
       const svg = document.getElementById('iso-map-svg');
       if (!svg) return;
 
-      // Ensure static map scenery exists once so team flags can glide smoothly via CSS transform
       if (!svg.querySelector('#map-flags-layer')) {
-        const snowDots = Array.from({ length: 24 }, (_, i) => {
+        const particles = Array.from({ length: 24 }, (_, i) => {
           const cx = (i * 37 + 18) % 810;
           const delay = (i * 0.45) % 6;
           const dur = 6 + (i % 5) * 1.4;
           const r = 1.4 + (i % 3) * 0.7;
-          return `<circle class="snow-dot" cx="${cx}" cy="-10" r="${r}" fill="#fdf6dc" style="animation-duration:${dur}s;animation-delay:${delay}s;"/>`;
+          return `<circle class="snow-dot" cx="${cx}" cy="-10" r="${r}" fill="#fef08a" style="animation-duration:${dur}s;animation-delay:${delay}s;"/>`;
         }).join('');
 
         svg.innerHTML = `
           <defs>
             <linearGradient id="islandTop" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#226846"/>
-              <stop offset="55%" stop-color="#184d34"/>
-              <stop offset="100%" stop-color="#113825"/>
+              <stop offset="0%" stop-color="#3b1d7a"/>
+              <stop offset="55%" stop-color="#261254"/>
+              <stop offset="100%" stop-color="#190c3b"/>
             </linearGradient>
             <linearGradient id="cliffLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#7c4a1d"/>
-              <stop offset="100%" stop-color="#3f230e"/>
+              <stop offset="0%" stop-color="#4c1d95"/>
+              <stop offset="100%" stop-color="#1e1b4b"/>
             </linearGradient>
             <linearGradient id="cliffRight" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#5c3615"/>
-              <stop offset="100%" stop-color="#2a1608"/>
+              <stop offset="0%" stop-color="#3730a3"/>
+              <stop offset="100%" stop-color="#0f0a2e"/>
             </linearGradient>
-            <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#facc15" stop-opacity="0.72"/>
-              <stop offset="55%" stop-color="#f97316" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fefce8" stop-opacity="0.8"/>
+              <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
             </radialGradient>
-            <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
-              <stop offset="45%" stop-color="#facc15" stop-opacity="0.32"/>
+            <radialGradient id="beaconHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#facc15" stop-opacity="0.9"/>
+              <stop offset="45%" stop-color="#facc15" stop-opacity="0.28"/>
               <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
             </radialGradient>
           </defs>
 
-          <!-- Night Sky Starlight & Bethlehem Star (Shines Cleanly Above 1st-Place Flag) -->
+          <!-- Ambient Sky & Top Beacon -->
           <g pointer-events="none">
-            <circle cx="95" cy="40" r="1.4" fill="#fdf6dc" opacity="0.7"/>
-            <circle cx="195" cy="28" r="1.2" fill="#fdf6dc" opacity="0.6"/>
-            <circle cx="315" cy="36" r="1.5" fill="#fae8b2" opacity="0.8"/>
-            <circle cx="510" cy="32" r="1.3" fill="#fdf6dc" opacity="0.65"/>
-            <circle cx="620" cy="26" r="1.5" fill="#fae8b2" opacity="0.75"/>
-            <circle cx="745" cy="42" r="1.2" fill="#fdf6dc" opacity="0.7"/>
+            <circle cx="95" cy="40" r="1.4" fill="#facc15" opacity="0.7"/>
+            <circle cx="195" cy="28" r="1.2" fill="#facc15" opacity="0.6"/>
+            <circle cx="315" cy="36" r="1.5" fill="#fefce8" opacity="0.8"/>
+            <circle cx="510" cy="32" r="1.3" fill="#facc15" opacity="0.65"/>
+            <circle cx="620" cy="26" r="1.5" fill="#fefce8" opacity="0.75"/>
+            <circle cx="745" cy="42" r="1.2" fill="#facc15" opacity="0.7"/>
             <g transform="translate(410, 26)">
-              <circle cx="0" cy="0" r="24" fill="url(#starHalo)" opacity="0.95"/>
+              <circle cx="0" cy="0" r="24" fill="url(#beaconHalo)" opacity="0.95"/>
               <g class="star-glow">
-                <path d="M0,-18 L2.8,-4 L18,0 L2.8,4 L0,18 L-2.8,4 L-18,0 L-2.8,-4 Z" fill="#fef08a" stroke="#d49d2a" stroke-width="0.7"/>
-                <path d="M0,-11 L2.2,-2.2 L11,0 L2.2,2.2 L0,11 L-2.2,2.2 L-11,0 L-2.2,-2.2 Z" fill="#ffffff" opacity="0.9" transform="rotate(45)"/>
+                <path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z" fill="#facc15" stroke="#070b14" stroke-width="0.7"/>
                 <circle cx="0" cy="0" r="3" fill="#ffffff"/>
-              </g>
-            </g>
-
-            <!-- TOP-LEFT CORNER: 1st-Century Sandstone Bethlehem Village -->
-            <g transform="translate(14, 72) scale(1.18)">
-              <ellipse cx="64" cy="46" rx="84" ry="19" fill="#123a29" stroke="#071912" stroke-width="1.4"/>
-              <path d="M-2,42 L120,42 L120,33 L-2,33 Z" fill="#9c7e58" stroke="#4a351e" stroke-width="1"/>
-              <path d="M52,42 L52,32 A6,5 0 0 1 64,32 L64,42 Z" fill="#2c1d10"/>
-              <path d="M8,38 L8,4 L36,4 L36,38 Z" fill="#c9ab82" stroke="#4a351e" stroke-width="1.2"/>
-              <path d="M8,4 L14,4 L14,8 L20,8 L20,4 L26,4 L26,8 L32,8 L32,4 L36,4" fill="#d9c09c" stroke="#4a351e" stroke-width="1"/>
-              <path d="M18,22 L18,14 A4,3.5 0 0 1 26,14 L26,22 Z" fill="#3a2512"/>
-              <rect x="20" y="16" width="4" height="5" rx="1.5" fill="#facc15" opacity="0.9"/>
-              <line x1="8" y1="26" x2="36" y2="26" stroke="#8a6c48" stroke-width="1"/>
-              <path d="M34,38 L34,16 L76,16 L76,38 Z" fill="#bfa076" stroke="#4a351e" stroke-width="1.2"/>
-              <path d="M40,16 A15,11 0 0 1 70,16 Z" fill="#dcc5a3" stroke="#4a351e" stroke-width="1.1"/>
-              <line x1="34" y1="16" x2="76" y2="16" stroke="#8f4f2f" stroke-width="1.6"/>
-              <rect x="44" y="24" width="8" height="11" rx="4" fill="#3a2512"/>
-              <rect x="46" y="27" width="4" height="5" rx="2" fill="#fbbf24" opacity="0.9"/>
-              <rect x="61" y="23" width="6" height="8" rx="3" fill="#3a2512"/>
-              <rect x="62.5" y="25.5" width="3" height="4" rx="1.5" fill="#facc15" opacity="0.85"/>
-              <path d="M34,38 L42,38 L42,34 L46,34 L46,30 L50,30 L50,26" fill="none" stroke="#8a6c48" stroke-width="2"/>
-              <path d="M74,39 L74,20 L112,20 L112,39 Z" fill="#ab8b62" stroke="#4a351e" stroke-width="1.2"/>
-              <path d="M78,20 A11,8 0 0 1 100,20 Z" fill="#cfb48e" stroke="#4a351e" stroke-width="1"/>
-              <path d="M73,26 L92,26 L90,29 L73,29 Z" fill="#9c4a32" stroke="#4a351e" stroke-width="0.7"/>
-              <rect x="82" y="29" width="7" height="9" rx="3.5" fill="#3a2512"/>
-              <rect x="83.5" y="31.5" width="4" height="4.5" rx="2" fill="#facc15" opacity="0.85"/>
-              <rect x="98" y="26" width="6" height="7" rx="3" fill="#3a2512"/>
-              <rect x="99.5" y="28" width="3" height="3.5" rx="1.5" fill="#fbbf24" opacity="0.8"/>
-              <path d="M116,38 C120,28 120,18 116,10 C112,18 112,28 116,38 Z" fill="#14532d" stroke="#071912" stroke-width="0.8"/>
-            </g>
-
-            <!-- TOP-RIGHT CORNER: Detailed Robed Shepherd & Flock of Fluffy Wooly Sheep -->
-            <g transform="translate(642, 96) scale(1.24)">
-              <ellipse cx="52" cy="28" rx="82" ry="21" fill="#123a29" stroke="#071912" stroke-width="1.4"/>
-              <g transform="translate(100, 14) scale(1.12)">
-                <ellipse cx="0" cy="14" rx="11" ry="3.5" fill="rgba(0,0,0,0.34)"/>
-                <path d="M11,14 L11,-24 C11,-32 1,-32 1,-24" fill="none" stroke="#a16207" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M-9,-14 L7,-14 L11,13 L-12,13 Z" fill="#5c4033" stroke="#1e150c" stroke-width="1.1"/>
-                <path d="M-4,-14 L4,-14 L5,13 L-5,13 Z" fill="#f5efe0" stroke="#2c1d10" stroke-width="0.9"/>
-                <rect x="-5" y="-2" width="10" height="3" fill="#b91c1c"/>
-                <path d="M-5.8,-21 C-5.8,-28 5.8,-28 5.8,-21 L7,-13 L-7,-13 Z" fill="#f5efe0" stroke="#2c1d10" stroke-width="0.8"/>
-                <circle cx="0" cy="-19.5" r="4.6" fill="#d9a679" stroke="#2c1d10" stroke-width="0.7"/>
-                <path d="M-2.4,-20.8 L-1,-20.5 M1,-20.5 L2.4,-20.8" stroke="#3b2310" stroke-width="0.55" stroke-linecap="round"/>
-                <circle cx="-1.6" cy="-19.5" r="0.65" fill="#1e150c"/>
-                <circle cx="1.6" cy="-19.5" r="0.65" fill="#1e150c"/>
-                <path d="M0,-19.4 L0,-18.1" stroke="#8a5a36" stroke-width="0.55" stroke-linecap="round"/>
-                <path d="M-2.8,-17.5 Q0,-14.2 2.8,-17.5 Q0,-16.4 -2.8,-17.5 Z" fill="#3b2310"/>
-                <ellipse cx="0" cy="-23.8" rx="4.9" ry="1.4" fill="#3b2310"/>
-              </g>
-              <g transform="translate(20, 22)">
-                <ellipse cx="0" cy="7" rx="11" ry="3" fill="rgba(0,0,0,0.28)"/>
-                <line x1="-5" y1="2" x2="-5" y2="7" stroke="#2c1d10" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="-1" y1="2" x2="-1" y2="7" stroke="#2c1d10" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="3" y1="2" x2="3" y2="7" stroke="#2c1d10" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="6" y1="2" x2="6" y2="7" stroke="#2c1d10" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M-9,0 C-11,-5 -6,-9 -2,-7 C1,-10 7,-9 8,-5 C12,-4 12,2 8,3 C6,5 -6,5 -8,3 C-11,2 -11,-1 -9,0 Z" fill="#f8f4e8" stroke="#2c1d10" stroke-width="0.9"/>
-                <ellipse cx="-10" cy="-1" rx="3.8" ry="2.8" fill="#3b2b1d" stroke="#1e150c" stroke-width="0.7"/>
-                <ellipse cx="-8" cy="-3.5" rx="2" ry="1" fill="#5c4430" transform="rotate(-25 -8 -3.5)"/>
-                <circle cx="-11.5" cy="-1.4" r="0.6" fill="#fdf6dc"/>
-              </g>
-              <g transform="translate(48, 24) scale(0.92)">
-                <ellipse cx="0" cy="7" rx="11" ry="3" fill="rgba(0,0,0,0.28)"/>
-                <line x1="-5" y1="2" x2="-5" y2="7" stroke="#2c1d10" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="-1" y1="2" x2="-1" y2="7" stroke="#2c1d10" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="3" y1="2" x2="3" y2="7" stroke="#2c1d10" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="6" y1="2" x2="6" y2="7" stroke="#2c1d10" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M-9,0 C-11,-5 -6,-9 -2,-7 C1,-10 7,-9 8,-5 C12,-4 12,2 8,3 C6,5 -6,5 -8,3 C-11,2 -11,-1 -9,0 Z" fill="#eee6d3" stroke="#2c1d10" stroke-width="0.9"/>
-                <ellipse cx="10" cy="-1" rx="3.8" ry="2.8" fill="#3b2b1d" stroke="#1e150c" stroke-width="0.7"/>
-                <ellipse cx="8" cy="-3.5" rx="2" ry="1" fill="#5c4430" transform="rotate(25 8 -3.5)"/>
-                <circle cx="11.5" cy="-1.4" r="0.6" fill="#fdf6dc"/>
-              </g>
-              <g transform="translate(74, 21) scale(0.78)">
-                <ellipse cx="0" cy="7" rx="11" ry="3" fill="rgba(0,0,0,0.25)"/>
-                <line x1="-5" y1="2" x2="-5" y2="7" stroke="#2c1d10" stroke-width="1.9" stroke-linecap="round"/>
-                <line x1="-1" y1="2" x2="-1" y2="7" stroke="#2c1d10" stroke-width="1.9" stroke-linecap="round"/>
-                <line x1="3" y1="2" x2="3" y2="7" stroke="#2c1d10" stroke-width="1.9" stroke-linecap="round"/>
-                <line x1="6" y1="2" x2="6" y2="7" stroke="#2c1d10" stroke-width="1.9" stroke-linecap="round"/>
-                <path d="M-9,0 C-11,-5 -6,-9 -2,-7 C1,-10 7,-9 8,-5 C12,-4 12,2 8,3 C6,5 -6,5 -8,3 C-11,2 -11,-1 -9,0 Z" fill="#f8f4e8" stroke="#2c1d10" stroke-width="0.95"/>
-                <ellipse cx="10" cy="1" rx="3.6" ry="2.6" fill="#3b2b1d" stroke="#1e150c" stroke-width="0.7"/>
-                <ellipse cx="8" cy="-1.5" rx="1.9" ry="1" fill="#5c4430" transform="rotate(20 8 -1.5)"/>
-              </g>
-            </g>
-
-            <!-- BOTTOM-LEFT CORNER: Date Palm & Three Kings (Magi) on Camels -->
-            <g transform="translate(6, 404) scale(1.22)">
-              <ellipse cx="70" cy="40" rx="96" ry="21" fill="#123a29" stroke="#071912" stroke-width="1.4"/>
-              <path d="M-16,42 Q44,20 104,34 T162,42 Z" fill="#184733" opacity="0.75"/>
-              <path d="M16,38 Q22,8 16,-20" fill="none" stroke="#7c522d" stroke-width="6" stroke-linecap="round"/>
-              <path d="M16,28 L20,28 M17,16 L21,16 M17,4 L21,4" stroke="#4d3118" stroke-width="1.4"/>
-              <g transform="translate(16, -20)" fill="#1c6e42" stroke="#071912" stroke-width="1">
-                <path d="M0,0 Q-18,-10 -28,6 Q-12,-1 0,0 Z"/>
-                <path d="M0,0 Q18,-12 30,4 Q12,-2 0,0 Z"/>
-                <path d="M0,0 Q-8,-18 -20,-16 Q-8,-6 0,0 Z"/>
-                <path d="M0,0 Q10,-18 22,-14 Q8,-6 0,0 Z"/>
-              </g>
-              <g transform="translate(132, 22) scale(1.18)">
-                <ellipse cx="0" cy="14" rx="16" ry="3.2" fill="rgba(0,0,0,0.34)"/>
-                <path d="M-10,5 L-11,14 M-5,5 L-6,14 M5,5 L6,14 M9,4 L10,14" stroke="#b08452" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M-12,0 L-16,6" stroke="#7c522d" stroke-width="1.2" stroke-linecap="round"/>
-                <path d="M-13,2 C-12,-4 -6,-5 -1,-3 C3,-6 7,-3 9,0 C11,-2 13,-8 15,-10 L19,-10 C21,-9 20,-6 18,-6 L16,-6 C14,-2 12,4 9,5 L-9,5 C-12,5 -13,3 -13,2 Z" fill="#c79a63" stroke="#2c1d10" stroke-width="0.95" stroke-linejoin="round"/>
-                <rect x="-6" y="-3" width="11" height="7" rx="1.2" fill="#991b1b" stroke="#facc15" stroke-width="0.9"/>
-                <path d="M-3,-2 L3,-2 L4,-11 L-4,-11 Z" fill="#dc2626" stroke="#2c1d10" stroke-width="0.8"/>
-                <circle cx="0" cy="-14.5" r="3.2" fill="#c69062" stroke="#2c1d10" stroke-width="0.7"/>
-                <path d="M-3.4,-16.5 L-2,-20.5 L0,-18 L2,-20.5 L3.4,-16.5 Z" fill="#facc15" stroke="#2c1d10" stroke-width="0.65" stroke-linejoin="round"/>
-              </g>
-              <g transform="translate(88, 22) scale(1.06)">
-                <ellipse cx="0" cy="14" rx="15" ry="3" fill="rgba(0,0,0,0.3)"/>
-                <path d="M-10,5 L-11,14 M-5,5 L-6,14 M5,5 L6,14 M9,4 L10,14" stroke="#9e7446" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M-12,0 L-16,6" stroke="#6b4423" stroke-width="1.2" stroke-linecap="round"/>
-                <path d="M-13,2 C-12,-4 -6,-5 -1,-3 C3,-6 7,-3 9,0 C11,-2 13,-8 15,-10 L19,-10 C21,-9 20,-6 18,-6 L16,-6 C14,-2 12,4 9,5 L-9,5 C-12,5 -13,3 -13,2 Z" fill="#b88d59" stroke="#2c1d10" stroke-width="0.95" stroke-linejoin="round"/>
-                <rect x="-6" y="-3" width="11" height="7" rx="1.2" fill="#1e3a8a" stroke="#fdf6dc" stroke-width="0.9"/>
-                <path d="M-3,-2 L3,-2 L4,-11 L-4,-11 Z" fill="#2563eb" stroke="#2c1d10" stroke-width="0.8"/>
-                <circle cx="0" cy="-14.5" r="3.2" fill="#8d5524" stroke="#2c1d10" stroke-width="0.7"/>
-                <path d="M-3.4,-16.5 L-2,-20.5 L0,-18 L2,-20.5 L3.4,-16.5 Z" fill="#facc15" stroke="#2c1d10" stroke-width="0.65" stroke-linejoin="round"/>
-              </g>
-              <g transform="translate(48, 22) scale(0.95)">
-                <ellipse cx="0" cy="14" rx="14" ry="2.8" fill="rgba(0,0,0,0.28)"/>
-                <path d="M-10,5 L-11,14 M-5,5 L-6,14 M5,5 L6,14 M9,4 L10,14" stroke="#8f663b" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M-12,0 L-16,6" stroke="#5c381c" stroke-width="1.2" stroke-linecap="round"/>
-                <path d="M-13,2 C-12,-4 -6,-5 -1,-3 C3,-6 7,-3 9,0 C11,-2 13,-8 15,-10 L19,-10 C21,-9 20,-6 18,-6 L16,-6 C14,-2 12,4 9,5 L-9,5 C-12,5 -13,3 -13,2 Z" fill="#a87f4f" stroke="#2c1d10" stroke-width="0.95" stroke-linejoin="round"/>
-                <rect x="-6" y="-3" width="11" height="7" rx="1.2" fill="#5b21b6" stroke="#facc15" stroke-width="0.9"/>
-                <path d="M-3,-2 L3,-2 L4,-11 L-4,-11 Z" fill="#7c3aed" stroke="#2c1d10" stroke-width="0.8"/>
-                <circle cx="0" cy="-14.5" r="3.2" fill="#b87c4f" stroke="#2c1d10" stroke-width="0.7"/>
-                <path d="M-3.4,-16.5 L-2,-20.5 L0,-18 L2,-20.5 L3.4,-16.5 Z" fill="#facc15" stroke="#2c1d10" stroke-width="0.65" stroke-linejoin="round"/>
-              </g>
-            </g>
-
-            <!-- BOTTOM-RIGHT CORNER: Ancient Cypress Trees & Angels Singing Praise -->
-            <g transform="translate(662, 412) scale(1.26)">
-              <ellipse cx="36" cy="32" rx="76" ry="20" fill="#123a29" stroke="#071912" stroke-width="1.4"/>
-              <g transform="translate(-4, 26)">
-                <rect x="-2.5" y="-6" width="5" height="8" fill="#5c381c"/>
-                <path d="M0,-58 C10,-40 11,-18 0,-4 C-11,-18 -10,-40 0,-58 Z" fill="#14532d" stroke="#071912" stroke-width="1.2"/>
-                <path d="M0,-52 C5,-36 6,-20 0,-8" fill="none" stroke="#1e7542" stroke-width="1.5" opacity="0.65"/>
-              </g>
-              <g transform="translate(72, 28) scale(0.84)">
-                <rect x="-2.5" y="-6" width="5" height="8" fill="#5c381c"/>
-                <path d="M0,-58 C10,-40 11,-18 0,-4 C-11,-18 -10,-40 0,-58 Z" fill="#166534" stroke="#071912" stroke-width="1.2"/>
-              </g>
-              <circle cx="34" cy="-6" r="32" fill="url(#starHalo)" opacity="0.65"/>
-              <g transform="translate(34, 4)">
-                <path d="M-4,-8 C-18,-22 -30,-18 -26,-4 C-22,2 -10,0 -4,2 Z" fill="#fdf6dc" stroke="#b39365" stroke-width="1"/>
-                <path d="M4,-8 C18,-22 30,-18 26,-4 C22,2 10,0 4,2 Z" fill="#fdf6dc" stroke="#b39365" stroke-width="1"/>
-                <path d="M-5,-8 L5,-8 L11,16 C4,19 -4,19 -11,16 Z" fill="#fffdf5" stroke="#b39365" stroke-width="1"/>
-                <path d="M-4,-4 L4,-4 L7,16 L-7,16 Z" fill="#fae8b2" opacity="0.35"/>
-                <ellipse cx="0" cy="-21" rx="6.5" ry="2.2" fill="none" stroke="#facc15" stroke-width="1.6"/>
-                <circle cx="0" cy="-14" r="4.5" fill="#e8c39e" stroke="#6b4423" stroke-width="0.8"/>
-                <path d="M-4,-7 L-10,-15 M4,-7 L10,-15" stroke="#fffdf5" stroke-width="2.2" stroke-linecap="round"/>
-              </g>
-              <g fill="#facc15" opacity="0.95">
-                <text x="12" y="-22" font-size="11" font-family="serif">♪</text>
-                <text x="48" y="-28" font-size="13" font-family="serif">♫</text>
-                <text x="58" y="-12" font-size="10" font-family="serif">♪</text>
-                <circle cx="20" cy="-32" r="1.4"/>
-                <circle cx="44" cy="-38" r="1.6"/>
               </g>
             </g>
           </g>
 
           <!-- Floating Island Drop Shadow -->
-          <polygon points="410,162 726,304 410,468 94,304" fill="rgba(0,0,0,0.48)"/>
+          <polygon points="410,162 726,304 410,468 94,304" fill="rgba(0,0,0,0.52)"/>
 
-          <!-- 3D Sculpted Cliff Walls with Rock Strata & Facets -->
-          <polygon points="94,274 410,432 410,464 94,306" fill="url(#cliffLeft)" stroke="#071912" stroke-width="2" stroke-linejoin="round"/>
-          <polygon points="726,274 410,432 410,464 726,306" fill="url(#cliffRight)" stroke="#071912" stroke-width="2" stroke-linejoin="round"/>
-          <g opacity="0.55">
-            <polygon points="94,288 182,332 182,348 94,304" fill="#4a2c14"/>
-            <polygon points="182,318 292,373 292,390 182,335" fill="#593619"/>
-            <polygon points="292,386 410,445 410,464 292,405" fill="#3a210e"/>
-            <line x1="160" y1="307" x2="160" y2="338" stroke="#241307" stroke-width="1.5"/>
-            <line x1="252" y1="353" x2="252" y2="384" stroke="#241307" stroke-width="1.5"/>
-            <line x1="340" y1="397" x2="340" y2="429" stroke="#241307" stroke-width="1.5"/>
-          </g>
-          <g opacity="0.55">
-            <polygon points="726,288 630,336 630,352 726,304" fill="#38200d"/>
-            <polygon points="630,322 520,377 520,394 630,339" fill="#452811"/>
-            <polygon points="520,388 410,443 410,464 520,408" fill="#231307"/>
-            <line x1="654" y1="310" x2="654" y2="342" stroke="#1b0e05" stroke-width="1.5"/>
-            <line x1="564" y1="355" x2="564" y2="388" stroke="#1b0e05" stroke-width="1.5"/>
-            <line x1="478" y1="398" x2="478" y2="430" stroke="#1b0e05" stroke-width="1.5"/>
-          </g>
-          <path d="M94,274 L410,432 L726,274 L726,282 L410,440 L94,282 Z" fill="#14532d" stroke="#071912" stroke-width="1.2"/>
+          <!-- 3D Cliff Walls -->
+          <polygon points="94,274 410,432 410,464 94,306" fill="url(#cliffLeft)" stroke="#070b14" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="726,274 410,432 410,464 726,306" fill="url(#cliffRight)" stroke="#070b14" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M94,274 L410,432 L726,274 L726,282 L410,440 L94,282 Z" fill="#facc15" stroke="#070b14" stroke-width="1.2"/>
 
-          <!-- Evergreen Isometric Island Top -->
-          <polygon points="410,116 726,274 410,432 94,274" fill="url(#islandTop)" stroke="#071912" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="410,124 710,274 410,424 110,274" fill="none" stroke="rgba(253,246,220,0.14)" stroke-width="1.5"/>
+          <!-- Isometric Island Top -->
+          <polygon points="410,116 726,274 410,432 94,274" fill="url(#islandTop)" stroke="#070b14" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="410,124 710,274 410,424 110,274" fill="none" stroke="rgba(250,204,21,0.16)" stroke-width="1.5"/>
 
-          <!-- Subtle Isometric Tile Grid -->
-          <g stroke="rgba(253,246,220,0.08)" stroke-width="1">
+          <!-- Isometric Grid Lines -->
+          <g stroke="rgba(250,204,21,0.16)" stroke-width="1">
             <line x1="252" y1="195" x2="568" y2="353"/>
             <line x1="331" y1="155" x2="647" y2="313"/>
             <line x1="173" y1="234" x2="489" y2="392"/>
@@ -821,44 +631,42 @@
             <line x1="647" y1="234" x2="331" y2="392"/>
           </g>
 
-          <!-- Crossroad Pathways Meeting at Raised Central Campfire (410, 248) -->
-          <g stroke="#b8935d" stroke-width="16" stroke-linecap="round" opacity="0.88">
+          <!-- Crossroad Pathways -->
+          <g stroke="#be123c" stroke-width="16" stroke-linecap="round" opacity="0.88">
             <line x1="410" y1="162" x2="410" y2="396"/>
             <line x1="168" y1="274" x2="652" y2="274"/>
             <line x1="286" y1="338" x2="534" y2="206"/>
             <line x1="534" y1="338" x2="286" y2="206"/>
           </g>
-          <g stroke="#d6b47c" stroke-width="10" stroke-linecap="round" opacity="0.9">
+          <g stroke="#facc15" stroke-width="9" stroke-linecap="round" opacity="0.92">
             <line x1="410" y1="162" x2="410" y2="396"/>
             <line x1="168" y1="274" x2="652" y2="274"/>
           </g>
 
-          <!-- 4 Decorated Pine Trees -->
-          ${buildTreeSvg(286, 232, 0.80)}
-          ${buildTreeSvg(534, 232, 0.80)}
-          ${buildTreeSvg(296, 310, 0.74)}
-          ${buildTreeSvg(524, 310, 0.74)}
+          <!-- 4 Corner Arena Towers/Props -->
+          ${buildPillarSvg(286, 232, 0.85)}
+          ${buildPillarSvg(534, 232, 0.85)}
+          ${buildPillarSvg(296, 310, 0.80)}
+          ${buildPillarSvg(524, 310, 0.80)}
 
-          <!-- Central Campfire -->
+          <!-- Central Power Core -->
           <g transform="translate(410, 248)">
-            <ellipse cx="0" cy="4" rx="44" ry="22" fill="url(#fireGlow)"/>
-            <ellipse cx="0" cy="5" rx="28" ry="13" fill="#4b5563" stroke="#071912" stroke-width="1.8"/>
-            <ellipse cx="0" cy="4" rx="20" ry="8.5" fill="#1f2937" stroke="#071912" stroke-width="1.2"/>
-            <line x1="-13" y1="6" x2="13" y2="1" stroke="#7c4a1d" stroke-width="4.5" stroke-linecap="round"/>
-            <line x1="-13" y1="1" x2="13" y2="6" stroke="#5c3312" stroke-width="4.5" stroke-linecap="round"/>
+            <ellipse cx="0" cy="4" rx="48" ry="24" fill="url(#coreGlow)"/>
+            <ellipse cx="0" cy="5" rx="28" ry="13" fill="#1e293b" stroke="#070b14" stroke-width="1.8"/>
+            <ellipse cx="0" cy="4" rx="20" ry="8.5" fill="#0f172a" stroke="#facc15" stroke-width="1.4"/>
             <g class="flame-anim">
-              <path d="M0 -24 C9 -11, 13 -3, 10 3 C8 7, -8 7, -10 3 C-13 -3, -9 -11, 0 -24 Z" fill="#f97316" stroke="#071912" stroke-width="1"/>
-              <path d="M0 -15 C5 -7, 7 -1, 5 3 C3 5, -3 5, -5 3 C-7 -1, -5 -7, 0 -15 Z" fill="#facc15"/>
-              <circle cx="0" cy="0" r="3" fill="#fef08a"/>
+              <path d="M0 -28 L12 -4 L0 6 L-12 -4 Z" fill="#facc15" stroke="#070b14" stroke-width="1.1"/>
+              <path d="M0 -19 L6 -4 L0 2 L-6 -4 Z" fill="#fefce8"/>
+              <circle cx="0" cy="-4" r="3" fill="#ffffff"/>
             </g>
           </g>
 
           <!-- Dynamic Base Pads & Smooth-Sliding Banners Layer -->
           <g id="map-flags-layer"></g>
 
-          <!-- Falling Snow Overlay -->
-          <g pointer-events="none">${snowDots}</g>
-        `;
+          <!-- Ambient Drifting Particles -->
+          <g pointer-events="none">${particles}</g>
+    `;
       }
 
       const layer = svg.querySelector('#map-flags-layer');
@@ -890,26 +698,26 @@
         }
 
         g.innerHTML = `
-          <polygon points="0,-16 32,0 0,16 -32,0" fill="${team.color}" stroke="#071912" stroke-width="1.8" stroke-linejoin="round"/>
-          <polygon points="-32,0 0,16 0,25 -32,9" fill="rgba(0,0,0,0.34)" stroke="#071912" stroke-width="1.4" stroke-linejoin="round"/>
-          <polygon points="32,0 0,16 0,25 32,9" fill="rgba(0,0,0,0.52)" stroke="#071912" stroke-width="1.4" stroke-linejoin="round"/>
-          <polygon points="0,-10 20,0 0,10 -20,0" fill="rgba(255,255,255,0.2)" stroke="${isFirst ? '#facc15' : '#fdf6dc'}" stroke-width="${isFirst ? '1.8' : '1'}"/>
+          <polygon points="0,-16 32,0 0,16 -32,0" fill="${team.color}" stroke="#070b14" stroke-width="1.8" stroke-linejoin="round"/>
+          <polygon points="-32,0 0,16 0,25 -32,9" fill="rgba(0,0,0,0.38)" stroke="#070b14" stroke-width="1.4" stroke-linejoin="round"/>
+          <polygon points="32,0 0,16 0,25 32,9" fill="rgba(0,0,0,0.56)" stroke="#070b14" stroke-width="1.4" stroke-linejoin="round"/>
+          <polygon points="0,-10 20,0 0,10 -20,0" fill="rgba(255,255,255,0.2)" stroke="${isFirst ? '#facc15' : '#f8fafc'}" stroke-width="${isFirst ? '1.8' : '1'}"/>
 
-          <rect x="-2.5" y="-114" width="5" height="114" fill="#d4a23d" stroke="#071912" stroke-width="1.2"/>
-          <circle cx="0" cy="-118" r="5" fill="${isFirst ? '#facc15' : '#e8b84b'}" stroke="#071912" stroke-width="1.3"/>
+          <rect x="-2.5" y="-114" width="5" height="114" fill="#eab308" stroke="#070b14" stroke-width="1.2"/>
+          <circle cx="0" cy="-118" r="5" fill="${isFirst ? '#facc15' : '#eab308'}" stroke="#070b14" stroke-width="1.3"/>
 
           <g class="banner-bob">
-            <rect x="-60" y="-111" width="120" height="6" rx="3" fill="#e8b84b" stroke="#071912" stroke-width="1.3"/>
-            <polygon points="-54,-106 54,-106 54,-48 0,-20 -54,-48" fill="${team.color}" stroke="${isFirst ? '#facc15' : '#071912'}" stroke-width="${isFirst ? '3' : '2'}" stroke-linejoin="round"/>
-            <polygon points="-49,-102 49,-102 49,-51 0,-26 -49,-51" fill="none" stroke="${isFirst ? '#fdf6dc' : 'rgba(253,246,220,0.55)'}" stroke-width="1.2"/>
+            <rect x="-60" y="-111" width="120" height="6" rx="3" fill="#eab308" stroke="#070b14" stroke-width="1.3"/>
+            <polygon points="-54,-106 54,-106 54,-48 0,-20 -54,-48" fill="${team.color}" stroke="${isFirst ? '#facc15' : '#070b14'}" stroke-width="${isFirst ? '3' : '2'}" stroke-linejoin="round"/>
+            <polygon points="-49,-102 49,-102 49,-51 0,-26 -49,-51" fill="none" stroke="${isFirst ? '#f8fafc' : 'rgba(248,250,252,0.55)'}" stroke-width="1.2"/>
 
-            <rect x="-52" y="-100" width="104" height="19" rx="4" fill="#071912" fill-opacity="0.95" stroke="#fdf6dc" stroke-width="0.9"/>
-            <text x="0" y="-87" text-anchor="middle" fill="#fdf6dc" font-family="Inter, sans-serif" font-size="${fontSize}" font-weight="800">${escapeHtml(displayName)}</text>
+            <rect x="-52" y="-100" width="104" height="19" rx="4" fill="#070b14" fill-opacity="0.95" stroke="#f8fafc" stroke-width="0.9"/>
+            <text x="0" y="-87" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="${fontSize}" font-weight="800">${escapeHtml(displayName)}</text>
 
-            <circle cx="0" cy="-64" r="14.5" fill="#fdf6dc" stroke="#071912" stroke-width="1.8"/>
+            <circle cx="0" cy="-64" r="14.5" fill="#f8fafc" stroke="#070b14" stroke-width="1.8"/>
             <g transform="translate(-10, -74) scale(0.84)">${getCrestSvgInner(team.crest, team.color)}</g>
 
-            <rect x="-26" y="-44" width="52" height="17" rx="8.5" fill="#071912" stroke="${isFirst ? '#facc15' : '#fdf6dc'}" stroke-width="${isFirst ? '1.8' : '1.3'}"/>
+            <rect x="-26" y="-44" width="52" height="17" rx="8.5" fill="#070b14" stroke="${isFirst ? '#facc15' : '#f8fafc'}" stroke-width="${isFirst ? '1.8' : '1.3'}"/>
             <text x="0" y="-32" text-anchor="middle" fill="${isFirst ? '#facc15' : '#ffffff'}" font-family="Inter, sans-serif" font-size="10" font-weight="900" letter-spacing="0.4">${rankLabel}</text>
           </g>
         `;
@@ -930,7 +738,7 @@
     }
 
     function renderManage() {
-      document.getElementById('inp-brand-title').value = draftState.brandTitle || 'Chronicle Board';
+      document.getElementById('inp-brand-title').value = draftState.brandTitle || 'Arcade Live';
       document.getElementById('inp-event-title').value = draftState.eventTitle || '';
       document.getElementById('inp-status-badge').value = draftState.statusBadge || '';
       document.getElementById('inp-winners-title').value = draftState.winnersTitle || '';
@@ -960,7 +768,7 @@
                 ${crestOpts}
               </select>
               <input data-field="attr" data-idx="${idx}" type="text" value="${escapeHtml(team.attr || '')}" placeholder="Team Motto / Attribute"
-                class="flex-1 min-w-[150px] px-3 py-2 rounded-xl bg-royal-950 border border-gold-400/45 text-emerald-100 text-sm focus:outline-none focus:border-gold-300" />
+                class="flex-1 min-w-[150px] px-3 py-2 rounded-xl bg-royal-950 border border-gold-400/45 text-gold-100 text-sm focus:outline-none focus:border-gold-300" />
               <button type="button" data-action="delete" data-idx="${idx}"
                 class="px-3 py-2 rounded-xl bg-crimson-900 hover:bg-crimson-700 border border-red-400/60 text-red-100 font-bold text-xs uppercase cursor-pointer">
                 Delete
@@ -974,7 +782,7 @@
                   ${swatches}
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider mr-1">Quick Score:</span>
+                  <span class="text-xs font-bold text-gold-200 uppercase tracking-wider mr-1">Quick Score:</span>
                   ${[-50, -10, 10, 20, 50].map(delta => `
                     <button type="button" data-action="delta" data-idx="${idx}" data-delta="${delta}"
                       class="px-2.5 py-1 rounded-lg font-bold text-xs border cursor-pointer transition ${delta > 0 ? 'bg-emerald-800 hover:bg-emerald-700 border-emerald-400 text-emerald-50' : 'bg-crimson-900 hover:bg-crimson-800 border-red-400 text-red-100'}">
@@ -995,7 +803,7 @@
       }).join('');
     }
 
-    // ==================== PAGE 3: WINNERS & REALISTIC CONFETTI ====================
+    // ==================== PAGE 3: WINNERS & CONFETTI ====================
     let revealCount = 0;
     let confettiParticles = [];
     let confettiAnimId = null;
@@ -1016,24 +824,22 @@
       }, 10000);
 
       if (confettiParticles.length < 110) {
-        const colors = ['#facc15', '#fdf6dc', '#dc2626', '#16a34a', '#e8b84b', '#93c5fd'];
+        const colors = ['#facc15', '#f43f5e', '#38bdf8', '#22c55e', '#a855f7', '#ffffff'];
         for (let i = 0; i < 95; i++) {
-          const typeRoll = Math.random();
+          const r = Math.random();
           let type = 'ribbon';
-          if (typeRoll < 0.25) type = 'snow';
-          else if (typeRoll < 0.43) type = 'candycane';
-          else if (typeRoll < 0.62) type = 'star';
-          else if (typeRoll < 0.76) type = 'holly';
-          else if (typeRoll < 0.85) type = 'bauble';
+          if (r < 0.28) type = 'diamond';
+          else if (r < 0.56) type = 'star';
+          else if (r < 0.78) type = 'square';
 
           confettiParticles.push({
             x: Math.random() * canvas.width,
             y: -25 - Math.random() * canvas.height * 0.7,
-            vx: (Math.random() - 0.5) * 1.4,
-            vy: 1.1 + Math.random() * 2.1,
+            vx: (Math.random() - 0.5) * 1.6,
+            vy: 1.2 + Math.random() * 2.4,
             size: 6 + Math.random() * 7,
             rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.06,
+            vrot: (Math.random() - 0.5) * 0.08,
             color: colors[i % colors.length],
             type,
           });
@@ -1044,7 +850,7 @@
       function tick() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         confettiParticles = confettiParticles.filter(p => {
-          p.x += p.vx + Math.sin(p.rot) * 0.55;
+          p.x += p.vx + Math.sin(p.rot) * 0.6;
           p.y += p.vy;
           p.rot += p.vrot;
           if (p.y > canvas.height + 32) {
@@ -1062,44 +868,16 @@
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
-          if (p.type === 'snow') {
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-            ctx.lineWidth = 1.4;
-            ctx.lineCap = 'round';
-            const r = p.size * 0.85;
-            for (let k = 0; k < 6; k++) {
-              ctx.save();
-              ctx.rotate((k * Math.PI) / 3);
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
-              ctx.lineTo(0, -r);
-              ctx.moveTo(0, -r * 0.6);
-              ctx.lineTo(-r * 0.25, -r * 0.82);
-              ctx.moveTo(0, -r * 0.6);
-              ctx.lineTo(r * 0.25, -r * 0.82);
-              ctx.stroke();
-              ctx.restore();
-            }
-          } else if (p.type === 'candycane') {
-            const s = p.size * 0.9;
-            ctx.lineCap = 'round';
-            ctx.lineWidth = 3.2;
-            ctx.strokeStyle = '#ffffff';
+          ctx.fillStyle = p.color;
+          if (p.type === 'diamond') {
             ctx.beginPath();
-            ctx.moveTo(-s * 0.25, s * 0.85);
-            ctx.lineTo(-s * 0.25, -s * 0.25);
-            ctx.arc(s * 0.15, -s * 0.25, s * 0.4, Math.PI, 0, false);
-            ctx.stroke();
-            ctx.strokeStyle = '#dc2626';
-            ctx.setLineDash([3, 3.5]);
-            ctx.beginPath();
-            ctx.moveTo(-s * 0.25, s * 0.85);
-            ctx.lineTo(-s * 0.25, -s * 0.25);
-            ctx.arc(s * 0.15, -s * 0.25, s * 0.4, Math.PI, 0, false);
-            ctx.stroke();
-            ctx.setLineDash([]);
+            ctx.moveTo(0, -p.size);
+            ctx.lineTo(p.size * 0.65, 0);
+            ctx.lineTo(0, p.size);
+            ctx.lineTo(-p.size * 0.65, 0);
+            ctx.closePath();
+            ctx.fill();
           } else if (p.type === 'star') {
-            ctx.fillStyle = p.color === '#93c5fd' ? '#facc15' : p.color;
             ctx.beginPath();
             for (let k = 0; k < 10; k++) {
               const rad = k % 2 === 0 ? p.size * 0.95 : p.size * 0.42;
@@ -1110,34 +888,10 @@
             }
             ctx.closePath();
             ctx.fill();
-          } else if (p.type === 'holly') {
-            const s = p.size * 0.65;
-            ctx.fillStyle = '#16a34a';
-            ctx.beginPath();
-            ctx.ellipse(-s * 0.6, 0, s * 0.7, s * 0.38, -0.45, 0, Math.PI * 2);
-            ctx.ellipse(s * 0.6, 0, s * 0.7, s * 0.38, 0.45, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#dc2626';
-            ctx.beginPath();
-            ctx.arc(-s * 0.2, s * 0.15, s * 0.25, 0, Math.PI * 2);
-            ctx.arc(s * 0.2, s * 0.15, s * 0.25, 0, Math.PI * 2);
-            ctx.arc(0, -s * 0.12, s * 0.25, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (p.type === 'bauble') {
-            const r = p.size * 0.55;
-            ctx.fillStyle = '#d49d2a';
-            ctx.fillRect(-r * 0.35, -r * 1.25, r * 0.7, r * 0.4);
-            ctx.fillStyle = p.color === '#fdf6dc' ? '#dc2626' : p.color;
-            ctx.beginPath();
-            ctx.arc(0, 0, r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = 'rgba(255,255,255,0.45)';
-            ctx.beginPath();
-            ctx.arc(-r * 0.3, -r * 0.3, r * 0.28, 0, Math.PI * 2);
-            ctx.fill();
+          } else if (p.type === 'square') {
+            ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
           } else {
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.size * 0.7, -p.size * 0.25, p.size * 1.4, p.size * 0.5);
+            ctx.fillRect(-p.size * 0.8, -p.size * 0.22, p.size * 1.6, p.size * 0.44);
           }
           ctx.restore();
         });
@@ -1171,7 +925,7 @@
     }
 
     function renderWinners() {
-      document.getElementById('winners-heading').textContent = publishedState.winnersTitle || 'GRAND CHAMPIONS';
+      document.getElementById('winners-heading').textContent = publishedState.winnersTitle || 'HIGH SCORE WINNERS';
       const sorted = getSortedTeams(publishedState.teams);
       const total = sorted.length;
 
@@ -1205,7 +959,7 @@
             : isSecond
             ? '0 12px 30px rgba(203, 213, 225, 0.28)'
             : '0 12px 30px rgba(205, 127, 50, 0.3)';
-          const cardFill = `linear-gradient(160deg, ${team.color} 0%, ${team.color}e6 42%, rgba(7, 25, 18, 0.96) 100%)`;
+          const cardFill = `linear-gradient(160deg, ${team.color} 0%, ${team.color}e6 42%, rgba(7, 11, 20, 0.96) 100%)`;
 
           return `
             <div data-rank-idx="${i}" class="reveal-card ${isFirst ? 'champion-glow' : ''} rounded-2xl p-5 ${padClass} text-center border-[3px] relative overflow-hidden"
@@ -1233,7 +987,7 @@
           const rank = i + 1;
           return `
             <div data-rank-idx="${i}" class="reveal-card rounded-2xl p-4 w-full flex items-center gap-3 shadow-lg border-2"
-                 style="border-color: ${team.color}; background: linear-gradient(110deg, ${team.color}d9 0%, ${team.color}99 45%, rgba(7,25,18,0.95) 100%);">
+                 style="border-color: ${team.color}; background: linear-gradient(110deg, ${team.color}d9 0%, ${team.color}99 45%, rgba(7,11,20,0.95) 100%);">
               <div class="px-3.5 py-2 rounded-xl border-2 border-white/60 font-arcade font-extrabold text-sm text-white shrink-0 bg-royal-950/70">
                 ${getOrdinal(rank)}
               </div>
@@ -1365,17 +1119,16 @@
     document.getElementById('btn-add-team').addEventListener('click', () => {
       draftState.teams.push({
         id: 't' + Date.now(),
-        name: 'New Banner',
+        name: 'New Squad',
         crest: 'shield',
         color: SWATCH_COLORS[draftState.teams.length % SWATCH_COLORS.length],
-        attr: 'Rising House',
+        attr: 'Rising Challenger',
         score: 0,
       });
       saveState(STORAGE_KEY_DRAFT, draftState);
       renderManage();
     });
 
-    // Publish Changes — Herald auto-updates ONLY for score changes & broadcasts to open tabs
     document.getElementById('btn-publish').addEventListener('click', () => {
       const prevScores = new Map(publishedState.teams.map(t => [t.id, Number(t.score) || 0]));
       const scoreUpdates = [];
@@ -1401,10 +1154,10 @@
       if (syncChannel) {
         syncChannel.postMessage({ type: 'PUBLISHED_UPDATE' });
       }
-      document.getElementById('nav-brand-title').textContent = publishedState.brandTitle || 'Chronicle Board';
+      document.getElementById('nav-brand-title').textContent = publishedState.brandTitle || 'Arcade Live';
       showManageToast(
         scoreUpdates.length > 0
-          ? `Published! Herald updated: ${scoreUpdates.join(' | ')}`
+          ? `Published! NEWS updated: ${scoreUpdates.join(' | ')}`
           : 'Published changes to live board!'
       );
     });
